@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Жарнама қаржы есебі</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#2455a4">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./chart.umd.min.js"></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Жарнама сценарийлерін салыстыру</h1>
+    <p class="sub">Бастапқы сценарий: түсім 500 000 ₸, өзгермелі шығын 280 000 ₸, басқа шығын 70 000 ₸, жарнама 30 000 ₸.</p>
+
+    <section class="card">
+      <label for="ad">Жарнама бюджеті (₸)</label>
+      <input id="ad" type="number" min="0" step="1000" value="50000">
+      <label for="growth">Болжанған түсім өсімі (%)</label>
+      <input id="growth" type="number" step="0.5" value="0">
+      <button id="calc" type="button">Есептеу</button>
+    </section>
+
+    <section class="card">
+      <table>
+        <thead><tr><th>Көрсеткіш</th><th>Бастапқы</th><th>Жаңа сценарий</th></tr></thead>
+        <tbody>
+          <tr><td>Түсім</td><td id="b-rev"></td><td id="n-rev"></td></tr>
+          <tr><td>Өзгермелі шығын</td><td id="b-var"></td><td id="n-var"></td></tr>
+          <tr><td>Басқа шығын</td><td id="b-oth"></td><td id="n-oth"></td></tr>
+          <tr><td>Жарнама</td><td id="b-ad"></td><td id="n-ad"></td></tr>
+          <tr class="total"><td>Қаржылық нәтиже</td><td id="b-profit"></td><td id="n-profit"></td></tr>
+        </tbody>
+      </table>
+      <p id="threshold" class="threshold"></p>
+    </section>
+
+    <section class="card">
+      <canvas id="chart" height="220"></canvas>
+      <p id="chart-msg" class="msg" hidden>Диаграмма жүктелмеді: chart.umd.min.js файлын тексеріңіз.</p>
+    </section>
+
+    <p id="status" class="status"></p>
+  </main>
+
+  <script>if ("serviceWorker" in navigator) {window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}</script>
+</body>
+</html>
